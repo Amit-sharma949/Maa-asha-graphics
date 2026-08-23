@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAA ASHA GRAPHICS | Design & Print</title>
+  <meta name="description" content="MAA ASHA GRAPHICS — Complete Design & Print Hub in Dehri-on-Sone." />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,Arial,sans-serif;background:#020711;color:#eef8ff;
+      overflow-x:hidden;line-height:1.5
+    }
+    a{text-decoration:none;color:inherit}
+    .cursor-glow{position:fixed;width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle,rgba(0,229,255,.12),transparent 65%);
+      pointer-events:none;transform:translate(-50%,-50%);z-index:1}
+    .bg-grid{position:fixed;inset:0;z-index:-3;opacity:.22;
+      background-image:linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px);
+      background-size:60px 60px;perspective:700px;transform:scale(1.1) rotateX(60deg);
+      transform-origin:center bottom}
+    .orb{position:fixed;border-radius:50%;filter:blur(5px);z-index:-2}
+    .orb.one{width:330px;height:330px;background:#00d9ff22;top:10%;left:-100px}
+    .orb.two{width:420px;height:420px;background:#7a35ff1c;right:-140px;bottom:5%}
+    nav{position:fixed;top:0;left:0;right:0;height:76px;display:flex;align-items:center;
+      justify-content:space-between;padding:0 6%;z-index:20;background:rgba(2,7,17,.65);
+      backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}
+    .brand{font-weight:900;letter-spacing:.08em;font-size:18px}
+    .brand span{color:#12ddff}
+    .navlinks{display:flex;gap:28px;color:#a8c0d0;font-size:14px}
+    .navlinks a:hover{color:#fff}
+    .cta{padding:11px 18px;border:1px solid #16dfff88;border-radius:30px;color:#10dcff;
+      box-shadow:0 0 25px #00d9ff12}
+    section{padding:110px 7%;position:relative}
+    .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+      gap:50px;padding-top:130px}
+    .eyebrow{color:#15dfff;letter-spacing:.28em;font-size:12px;text-transform:uppercase;margin-bottom:18px}
+    h1{font-size:clamp(48px,7vw,94px);line-height:.9;letter-spacing:-.06em}
+    h1 span{display:block;color:transparent;-webkit-text-stroke:1px #eaf8ff;
+      text-shadow:0 0 35px #00d9ff20}
+    h1 .cyan{color:#15dcff;-webkit-text-stroke:0}
+    .hero p{max-width:590px;color:#9eb6c7;margin:28px 0;font-size:17px}
+    .buttons{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:14px 22px;border-radius:12px;font-weight:800;border:1px solid #ffffff1c}
+    .btn.primary{background:#12dfff;color:#001018;box-shadow:0 0 30px #12dfff33}
+    .btn.secondary{background:#ffffff08}
+    .hero-card{position:relative;min-height:540px;display:grid;place-items:center;perspective:1200px}
+    .tilt{width:min(600px,100%);border:1px solid #12dfff44;border-radius:28px;padding:10px;
+      background:linear-gradient(145deg,#ffffff10,#ffffff03);box-shadow:0 30px 100px #000,
+      0 0 70px #00d9ff12;transform-style:preserve-3d;transition:transform .12s ease}
+    .tilt img{width:100%;display:block;border-radius:20px}
+    .float-badge{position:absolute;bottom:28px;left:0;background:#071521dd;border:1px solid #12dfff55;
+      border-radius:16px;padding:13px 17px;backdrop-filter:blur(15px);box-shadow:0 15px 40px #000}
+    .float-badge b{color:#12dfff}
+    .section-head{text-align:center;margin-bottom:55px}
+    .section-head h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em}
+    .section-head p{color:#8da7b8;margin:12px auto;max-width:650px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:30px;border:1px solid #ffffff12;border-radius:22px;background:#ffffff05;
+      backdrop-filter:blur(12px);transition:.35s;position:relative;overflow:hidden}
+    .card:hover{transform:translateY(-8px);border-color:#12dfff66;box-shadow:0 20px 50px #00d9ff0d}
+    .icon{font-size:32px;margin-bottom:20px}
+    .card h3{font-size:22px;margin-bottom:8px}
+    .card p{color:#8da7b8;font-size:14px}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .product{padding:20px;border-radius:18px;background:linear-gradient(145deg,#0a1b2a,#06101b);
+      border:1px solid #ffffff10}
+    .product strong{display:block;margin-bottom:5px}
+    .product span{font-size:12px;color:#7592a5}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+    .contact-box{padding:38px;border-radius:28px;border:1px solid #12dfff2c;background:#ffffff05}
+    .contact-box h2{font-size:42px;margin-bottom:12px}
+    .contact-box p{color:#91aabc;margin:10px 0}
+    .phone{font-size:30px;color:#12dfff;font-weight:900;margin:22px 0}
+    footer{padding:28px 7%;border-top:1px solid #ffffff10;color:#698293;display:flex;
+      justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(35px);transition:.8s}
+    .reveal.show{opacity:1;transform:none}
+    @media(max-width:850px){
+      .navlinks{display:none}
+      .hero,.contact{grid-template-columns:1fr}
+      .hero{padding-top:120px}
+      .hero-card{min-height:auto}
+      .services{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:500px){
+      section{padding:80px 5%}.products{grid-template-columns:1fr 1fr}
+      h1{font-size:52px}.phone{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div><div class="orb one"></div><div class="orb two"></div>
+  <div class="cursor-glow" id="glow"></div>
+
+  <nav>
+    <div class="brand">MAA ASHA <span>GRAPHICS</span></div>
+    <div class="navlinks">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#products">Products</a><a href="#contact">Contact</a>
+    </div>
+    <a class="cta" href="tel:9708313708">Call Now</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Complete Design & Print Hub</div>
+        <h1>MAA ASHA <span class="cyan">GRAPHICS</span></h1>
+        <p>Creative design, premium printing and modern visual solutions — built to make your brand impossible to ignore.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#contact">Start a Project →</a>
+          <a class="btn secondary" href="#services">Explore Services</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="tilt" id="tilt">
+          <img src="assets/maa-asha-hero.png" alt="MAA ASHA GRAPHICS promotional design">
+        </div>
+        <div class="float-badge">● <b>Premium Print</b> · Dehri-on-Sone</div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head reveal">
+        <div class="eyebrow">What We Do</div><h2>Design. Print. <span style="color:#12dfff">Deliver.</span></h2>
+        <p>From an idea on your screen to a finished print in your hands.</p>
+      </div>
+      <div class="services">
+        <article class="card reveal"><div class="icon">◈</div><h3>Flex Print</h3><p>High-impact banners, hoardings and large-format visual printing.</p></article>
+        <article class="card reveal"><div class="icon">▣</div><h3>Digital Print</h3><p>Sharp, vibrant and professional prints for everyday business needs.</p></article>
+        <article class="card reveal"><div class="icon">◎</div><h3>Offset Print</h3><p>Premium-quality bulk printing for cards, brochures and campaigns.</p></article>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-head reveal">
+        <div class="eyebrow">Print Catalogue</div><h2>Made for <span style="color:#12dfff">Every Idea.</span></h2>
+      </div>
+      <div class="products">
+        <div class="product reveal"><strong>Banner</strong><span>Large format</span></div>
+        <div class="product reveal"><strong>Visiting Card</strong><span>Business identity</span></div>
+        <div class="product reveal"><strong>Invitation Card</strong><span>Events & celebrations</span></div>
+        <div class="product reveal"><strong>Light Board</strong><span>Outdoor branding</span></div>
+        <div class="product reveal"><strong>Business Card</strong><span>Premium finish</span></div>
+        <div class="product reveal"><strong>Wedding Card</strong><span>Custom design</span></div>
+        <div class="product reveal"><strong>Vinyl Print</strong><span>Durable graphics</span></div>
+        <div class="product reveal"><strong>Poster</strong><span>Campaign ready</span></div>
+        <div class="product reveal"><strong>One Way Vision</strong><span>Window branding</span></div>
+        <div class="product reveal"><strong>Brochure</strong><span>Brand storytelling</span></div>
+        <div class="product reveal"><strong>Leaflet</strong><span>Promotional print</span></div>
+        <div class="product reveal"><strong>And More</strong><span>Ask for custom work</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="contact-box reveal">
+          <div class="eyebrow">Let's Create</div>
+          <h2>Bring your idea to life.</h2>
+          <p>Tell us what you want designed or printed. We'll turn it into something people notice.</p>
+          <div class="phone">📞 9708313708</div>
+          <a class="btn primary" href="tel:9708313708">Call MAA ASHA GRAPHICS</a>
+        </div>
+        <div class="contact-box reveal">
+          <div class="eyebrow">Visit Us</div>
+          <h2>Dehri-on-Sone</h2>
+          <p>Near Bal Vatika Vidyalaya,<br>West Mohan Bigha,<br>Dehri-on-Sone, Bihar</p>
+          <p style="margin-top:25px;color:#12dfff">DESIGNING IDEAS, PRINTING REALITY.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 MAA ASHA GRAPHICS</span><span>Design · Print · Quality</span></footer>
+
+  <script>
+    const glow = document.getElementById('glow');
+    const tilt = document.getElementById('tilt');
+    window.addEventListener('pointermove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+      if (window.innerWidth > 850) {
+        const r = tilt.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        tilt.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+      }
+    });
+    document.addEventListener('mouseleave', () => tilt.style.transform = '');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
